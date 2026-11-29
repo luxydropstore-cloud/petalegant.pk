@@ -8,6 +8,7 @@ import { Leaf } from "./Leaf";
 import { InstagramIcon, WhatsAppIcon } from "./WhatsAppIcon";
 import { FloralSculpture } from "./FloralSculpture";
 
+import heroRosesCake from "@/assets/hero/petalegant-roses-cake-hero.png.asset.json";
 import comboRedRoses from "@/assets/combos/combo-red-roses-chocolate.webp.asset.json";
 import comboSingleRose from "@/assets/combos/combo-single-rose-chocolate.webp.asset.json";
 import comboSunflower from "@/assets/combos/combo-sunflower-floral-cake.webp.asset.json";
@@ -21,39 +22,39 @@ import g7 from "@/assets/gallery/petalegant-7.webp.asset.json";
 
 export function Hero() {
   return (
-    <section className="home-hero relative isolate overflow-hidden bg-primary-deep text-primary-foreground">
+    <section className="home-hero relative isolate overflow-hidden bg-background text-primary-deep">
           <img
-            src={comboRedRoses.url}
-            alt="Red rose bouquet with a chocolate Happy Birthday cake by Petalegant"
-            width={1215}
-            height={1295}
+            src={heroRosesCake.url}
+            alt="Cake with pink roses beside a red rose bouquet wrapped in black paper by Petalegant"
+            width={1600}
+            height={800}
             fetchPriority="high"
             className="hero-photograph absolute inset-0 h-full w-full object-cover"
           />
           <div className="hero-shade absolute inset-0" aria-hidden="true" />
       <div className="container-page relative flex h-full items-center py-12">
-        <div className="hero-copy max-w-lg">
+        <div className="hero-copy mx-auto text-center">
           <p className="font-display text-3xl font-semibold">Petalegant</p>
-          <p className="mt-3 flex items-center gap-2 text-xs uppercase">
+          <p className="mt-3 flex items-center justify-center gap-2 text-xs uppercase text-primary-deep/70">
             <Leaf className="h-3.5 w-3.5" /> Flowers & cakes · {SITE.city}
           </p>
-          <h1 className="mt-5 text-4xl leading-[1.05] md:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl leading-[1.08] md:text-5xl">
             Make Every Moment a Little More Beautiful
           </h1>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-primary-foreground/85">
+          <p className="mx-auto mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
             Thoughtful flowers and delicious cakes, beautifully paired for every celebration.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button variant="heroLight" size="xl" asChild>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Button variant="hero" size="xl" asChild>
               <Link to="/combos">
                 Shop Combos <ArrowRight />
               </Link>
             </Button>
-            <Button variant="heroLightOutline" size="xl" asChild>
+            <Button variant="heroOutline" size="xl" asChild>
               <Link to="/flower-bouquets">Explore Bouquets</Link>
             </Button>
           </div>
-          <p className="mt-6 max-w-sm text-xs leading-relaxed text-primary-foreground/85">
+          <p className="mx-auto mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
             Starting from <span className="font-medium">{SITE.startingPrice}</span> ·
             Customised cakes & bouquets available
           </p>
