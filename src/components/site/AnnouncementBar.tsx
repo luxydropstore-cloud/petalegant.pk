@@ -11,12 +11,12 @@ export function AnnouncementBar() {
   return (
     <div className="bg-primary-deep text-primary-foreground">
       <div className="container-page flex h-9 items-center justify-center gap-6 overflow-hidden text-[0.72rem] tracking-[0.18em] uppercase">
-        <p className="truncate md:hidden">
+        <p className="truncate whitespace-nowrap xl:hidden">
           {SITE.city} delivery · From {SITE.startingPrice}
         </p>
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {messages.map((m, i) => (
-            <li key={m} className="flex items-center gap-6">
+            <li key={m} className="flex shrink-0 items-center gap-6">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-primary-foreground/50" />}
               <span>{m}</span>
             </li>

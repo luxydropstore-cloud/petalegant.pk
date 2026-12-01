@@ -6,6 +6,8 @@ import g4 from "@/assets/gallery/petalegant-4.webp.asset.json";
 import g5 from "@/assets/gallery/petalegant-5.webp.asset.json";
 import g6 from "@/assets/gallery/petalegant-6.webp.asset.json";
 import g7 from "@/assets/gallery/petalegant-7.webp.asset.json";
+import g8 from "@/assets/gallery/petalegant-8.jpeg.asset.json";
+import g9 from "@/assets/gallery/petalegant-9.png.asset.json";
 import comboRedRoses from "@/assets/combos/combo-red-roses-chocolate.webp.asset.json";
 import comboSingleRose from "@/assets/combos/combo-single-rose-chocolate.webp.asset.json";
 import comboSunflower from "@/assets/combos/combo-sunflower-floral-cake.webp.asset.json";
@@ -122,6 +124,26 @@ const ITEMS: CatalogItem[] = [
     image: g7.url,
     alt: "Pink bow cake with pearls by Petalegant",
     description: "A pretty pink bow cake finished with pearls — a playful, elegant choice for birthdays.",
+  },
+  {
+    handle: "pink-roses-message-cake",
+    title: "Pink Roses Message Cake",
+    type: "Cake",
+    tags: ["cake", "birthday"],
+    image: g8.url,
+    alt: "White cake with pink roses and gold message plaque by Petalegant",
+    description:
+      "A textured white cake topped with fresh pink roses and a hand-painted pink plaque carrying your message in gold script. Message fully customisable.",
+  },
+  {
+    handle: "red-roses-urdu-poetry-birthday-cake",
+    title: "Red Roses Urdu Poetry Birthday Cake",
+    type: "Cake",
+    tags: ["cake", "birthday", "anniversary"],
+    image: g9.url,
+    alt: "White birthday cake with red hearts, Urdu poetry and red roses by Petalegant",
+    description:
+      "A white cake with red hearts, your favourite Urdu verse, a gold Happy Birthday topper, fresh red roses and the name piped on the board. Fully personalised.",
   },
 ];
 

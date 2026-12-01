@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { filterLocalProducts, findLocalProduct, LOCAL_PRODUCTS } from "@/lib/catalog";
 
 describe("owner's own catalog", () => {
-  it("has the 10 designs from the owner's photos", () => {
-    expect(LOCAL_PRODUCTS).toHaveLength(10);
+  it("has the 12 designs from the owner's photos", () => {
+    expect(LOCAL_PRODUCTS).toHaveLength(12);
   });
-  it("shows 3 combos, 3 bouquets and 4 cakes on their pages", () => {
+  it("shows 3 combos, 3 bouquets and 6 cakes on their pages", () => {
     expect(filterLocalProducts("tag:combo")).toHaveLength(3);
     expect(filterLocalProducts("product_type:Bouquet")).toHaveLength(3);
-    expect(filterLocalProducts("product_type:Cake")).toHaveLength(4);
+    expect(filterLocalProducts("product_type:Cake")).toHaveLength(6);
   });
   it("orders through WhatsApp only, so no product has an online-cart option", () => {
     expect(LOCAL_PRODUCTS.every((p) => p.node.variants.edges.length === 0)).toBe(true);
