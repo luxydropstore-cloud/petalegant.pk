@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { productsQueryOptions } from "@/lib/shopify";
 import { businessJsonLd, pageHead, websiteJsonLd } from "@/lib/seo";
-import heroImage from "@/assets/combos/combo-red-roses-chocolate.webp.asset.json";
+import heroImage from "@/assets/petalegant-homepage-background.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/site/ProductGrid";
 import { SectionHeading } from "@/components/site/SectionHeading";

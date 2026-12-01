@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin, MapPin, Truck } from "lucide-react";
 import { SITE } from "@/config/site";
 import { whatsappUrl, generalMessage } from "@/lib/whatsapp";
+import { FULL_PAYMENT_THRESHOLD } from "@/lib/payment";
 import { Logo } from "./Header";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./WhatsAppIcon";
 import { Leaf } from "./Leaf";
@@ -119,9 +120,11 @@ export function Footer() {
             </li>
           </ul>
           <p className="mt-6 rounded-lg border border-primary/20 bg-background/60 p-4 text-xs leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">Booking note:</span> Every order is
-            confirmed with a 50% advance payment  it reserves your date and lets us prepare your
-            flowers and cake fresh, just for you. The remaining balance is paid on delivery day.
+            <span className="font-medium text-foreground">Booking note:</span> Orders up to PKR{" "}
+            {FULL_PAYMENT_THRESHOLD.toLocaleString("en-US")} are confirmed with a 50% advance payment,
+            with the remaining balance paid on delivery day. Orders above PKR{" "}
+            {FULL_PAYMENT_THRESHOLD.toLocaleString("en-US")} require full payment in advance to reserve
+            your date and prepare your flowers and cake fresh, just for you.
           </p>
         </div>
       </div>

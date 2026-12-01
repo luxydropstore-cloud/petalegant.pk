@@ -1,12 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Flower2, CakeSlice, Gift, MessageCircle, Truck, Search, Heart } from "lucide-react";
+import { ArrowRight, Flower2, CakeSlice, Gift, MessageCircle, Truck, Search, Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/config/site";
 import { customOrderMessage, whatsappUrl } from "@/lib/whatsapp";
 import { SectionHeading } from "./SectionHeading";
 import { Leaf } from "./Leaf";
 import { InstagramIcon, WhatsAppIcon } from "./WhatsAppIcon";
+import { TiltCard } from "./TiltCard";
 
+import homeBackground from "@/assets/petalegant-homepage-background.png.asset.json";
 import comboRedRoses from "@/assets/combos/combo-red-roses-chocolate.webp.asset.json";
 import comboSingleRose from "@/assets/combos/combo-single-rose-chocolate.webp.asset.json";
 import comboSunflower from "@/assets/combos/combo-sunflower-floral-cake.webp.asset.json";
@@ -18,57 +20,144 @@ import g5 from "@/assets/gallery/petalegant-5.webp.asset.json";
 import g6 from "@/assets/gallery/petalegant-6.webp.asset.json";
 import g7 from "@/assets/gallery/petalegant-7.webp.asset.json";
 
-export function Hero() {
+const SERVICE_HIGHLIGHTS = [
+  {
+    icon: Truck,
+    title: `${SITE.city} delivery`,
+    text: `Fresh flowers and cakes, delivered across ${SITE.city}.`,
+  },
+  {
+    icon: Sparkles,
+    title: "Made for your moment",
+    text: "Customised cakes and bouquets are available on request.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Simple WhatsApp ordering",
+    text: "Choose a design and confirm the details with us directly.",
+  },
+] as const;
+
+function ServiceHighlights() {
   return (
-    <section className="relative overflow-hidden bg-background">
-      <div className="container-page grid items-center gap-10 py-10 md:grid-cols-2 md:gap-14 md:py-16 lg:py-20">
-        <div className="relative order-1 md:order-2">
-          <div className="absolute -inset-3 -z-0 rounded-lg bg-primary-soft/60 md:-inset-5" aria-hidden />
-          <img
-            src={comboRedRoses.url}
-            alt="Red rose bouquet with a chocolate Happy Birthday cake by Petalegant"
-            width={1215}
-            height={1295}
-            fetchPriority="high"
-            className="relative aspect-[15/16] w-full rounded-lg object-cover shadow-elegant"
-          />
-        </div>
-        <div className="order-2 md:order-1">
-          <p className="eyebrow animate-fade-up flex items-center gap-2">
-            <Leaf className="h-3.5 w-3.5" /> Flowers & cakes · {SITE.city}
-          </p>
-          <h1 className="animate-fade-up mt-4 text-[2.6rem] leading-[1.02] text-primary-deep [animation-delay:120ms] md:text-[3.6rem] lg:text-[4.2rem]">
-            Make Every Moment a Little More Beautiful
-          </h1>
-          <p className="animate-fade-up mt-5 max-w-md text-base leading-relaxed text-muted-foreground [animation-delay:240ms] md:text-lg">
-            Thoughtful flowers and delicious cakes, beautifully paired for every celebration.
-          </p>
-          <div className="animate-fade-up mt-8 flex flex-col gap-3 [animation-delay:360ms] sm:flex-row">
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/combos">
-                Shop Combos <ArrowRight />
-              </Link>
-            </Button>
-            <Button variant="heroOutline" size="xl" asChild>
-              <Link to="/flower-bouquets">Explore Bouquets</Link>
-            </Button>
+    <section aria-label="Our services" className="border-y border-border bg-background">
+      <div className="container-page grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+        {SERVICE_HIGHLIGHTS.map((item) => (
+          <div key={item.title} className="flex items-start gap-4 py-6 md:px-7 md:py-7 first:md:pl-0 last:md:pr-0">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary-soft/50 text-primary">
+              <item.icon className="h-5 w-5" strokeWidth={1.5} />
+            </span>
+            <div className="min-w-0">
+              <h2 className="font-sans text-sm font-medium tracking-wide text-primary-deep">{item.title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+            </div>
           </div>
-          <p className="animate-fade-up mt-6 text-sm text-foreground/70 [animation-delay:480ms]">
-            Starting from <span className="font-medium text-primary">{SITE.startingPrice}</span> ·
-            Customised cakes & bouquets available
-          </p>
-        </div>
+        ))}
       </div>
     </section>
   );
 }
 
+export function Hero() {
+  return (
+    <>
+      <section className="relative isolate min-h-[42rem] overflow-hidden bg-background sm:min-h-[44rem] lg:h-[50vw] lg:max-h-[46rem] lg:min-h-[36rem]">
+        <div className="tilt-scene absolute inset-0 z-0 hidden lg:block" aria-hidden>
+          <div className="hero-scene h-full">
+            <img
+              src={homeBackground.url}
+              alt=""
+              width={1600}
+              height={800}
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+        <img
+          src={homeBackground.url}
+          alt=""
+          aria-hidden
+          width={1600}
+          height={800}
+          fetchPriority="high"
+          className="absolute inset-0 z-0 h-full w-full scale-[1.55] object-contain object-center sm:scale-[1.35] md:scale-110 lg:hidden"
+        />
+        <div className="absolute inset-0 z-[1] bg-background/60 lg:hidden" aria-hidden />
+
+        <div className="container-page relative z-10 flex h-full items-center justify-center text-center">
+          <div className="mx-auto max-w-xl py-12 sm:py-16 lg:max-w-[29rem] lg:py-16 xl:max-w-xl">
+            <p className="eyebrow animate-fade-up flex items-center justify-center gap-2">
+              <Leaf className="h-3.5 w-3.5" /> Flowers & cakes · {SITE.city}
+            </p>
+            <h1 className="animate-fade-up mt-5 text-[2.85rem] leading-[0.98] text-primary-deep [animation-delay:120ms] sm:text-[3.5rem] lg:text-[3.7rem] xl:text-[4.5rem]">
+              Make Every Moment a Little More <span className="font-medium italic">Beautiful</span>
+            </h1>
+            <p className="animate-fade-up mx-auto mt-5 max-w-md text-base leading-relaxed text-muted-foreground [animation-delay:240ms] md:text-lg">
+              Thoughtful flowers and delicious cakes, beautifully paired for every celebration.
+            </p>
+            <div className="animate-fade-up mt-8 flex flex-col justify-center gap-3 [animation-delay:360ms] sm:flex-row">
+              <Button variant="hero" size="xl" asChild>
+                <Link to="/combos">
+                  Shop Combos <ArrowRight />
+                </Link>
+              </Button>
+              <Button variant="heroOutline" size="xl" className="bg-background/80 backdrop-blur-sm" asChild>
+                <Link to="/flower-bouquets">Explore Bouquets</Link>
+              </Button>
+            </div>
+            <p className="animate-fade-up mt-6 text-sm text-foreground/70 [animation-delay:480ms]">
+              Starting from <span className="font-medium text-primary">{SITE.startingPrice}</span> · Customised cakes & bouquets available
+            </p>
+          </div>
+        </div>
+      </section>
+      <ServiceHighlights />
+    </>
+  );
+}
+
 const CATEGORIES = [
-  { to: "/combos", label: "Flower + Cake Combos", img: comboSingleRose.url, w: 1215, h: 1295 },
-  { to: "/flower-bouquets", label: "Flower Bouquets", img: g1.url, w: 900, h: 900 },
-  { to: "/cakes", label: "Cakes", img: g4.url, w: 900, h: 900 },
-  { to: "/birthday-specials", label: "Birthday Specials", img: comboSunflower.url, w: 1312, h: 1199 },
-  { to: "/anniversary-specials", label: "Anniversary Specials", img: g6.url, w: 900, h: 900 },
+  {
+    to: "/combos",
+    label: "Flower + Cake Combos",
+    img: comboSingleRose.url,
+    w: 1215,
+    h: 1295,
+    className: "col-span-2 aspect-[4/3] md:col-span-5 md:row-span-2 md:aspect-auto",
+  },
+  {
+    to: "/flower-bouquets",
+    label: "Flower Bouquets",
+    img: g1.url,
+    w: 900,
+    h: 900,
+    className: "aspect-[4/5] md:col-span-3",
+  },
+  {
+    to: "/cakes",
+    label: "Cakes",
+    img: g4.url,
+    w: 900,
+    h: 900,
+    className: "aspect-[4/5] md:col-span-4",
+  },
+  {
+    to: "/birthday-specials",
+    label: "Birthday Specials",
+    img: comboSunflower.url,
+    w: 1312,
+    h: 1199,
+    className: "aspect-[4/5] md:col-span-4 md:aspect-auto",
+  },
+  {
+    to: "/anniversary-specials",
+    label: "Anniversary Specials",
+    img: g6.url,
+    w: 900,
+    h: 900,
+    className: "aspect-[4/5] md:col-span-3 md:aspect-auto",
+  },
 ] as const;
 
 export function ShopByCategory() {
@@ -79,14 +168,12 @@ export function ShopByCategory() {
         title="Something lovely for everyone"
         intro="Browse bouquets, cakes and our signature flower + cake combos, or find the perfect gift for a birthday or anniversary."
       />
-      <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-5">
-        {CATEGORIES.map((c, i) => (
+      <div className="mt-14 grid grid-cols-2 gap-4 md:auto-rows-[250px] md:grid-cols-12 md:gap-5 lg:auto-rows-[290px]">
+        {CATEGORIES.map((c) => (
           <Link
             key={c.to}
             to={c.to}
-            className={`group relative overflow-hidden rounded-lg bg-secondary ${
-              i === 0 ? "col-span-2 row-span-2 aspect-square md:col-span-2 md:aspect-auto" : "aspect-[4/5] md:col-span-2"
-            } ${i >= 3 ? "md:col-span-3 md:aspect-[16/10]" : ""}`}
+            className={`card-3d-hover group relative overflow-hidden rounded-xl bg-secondary ${c.className}`}
           >
             <img
               src={c.img}
@@ -96,7 +183,7 @@ export function ShopByCategory() {
               height={c.h}
               className="img-zoom absolute inset-0 h-full w-full object-cover group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/80 via-primary-deep/30 to-transparent p-4 pt-16 md:p-6 md:pt-20">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/85 via-primary-deep/30 to-transparent p-4 pt-16 md:p-6 md:pt-20">
               <h3 className="font-display text-xl text-primary-foreground md:text-2xl">{c.label}</h3>
               <span className="mt-1 inline-flex items-center gap-1 text-xs tracking-[0.18em] text-primary-foreground/85 uppercase">
                 Shop now <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
@@ -122,10 +209,12 @@ export function WhyChoose() {
     <section className="bg-secondary py-20 md:py-28">
       <div className="container-page">
         <SectionHeading eyebrow="Why Petalegant" title="Why choose Petalegant?" />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {REASONS.map((r) => (
-            <div key={r.title} className="bg-background p-7 transition-colors hover:bg-primary-soft/60">
-              <r.icon className="h-7 w-7 text-primary" strokeWidth={1.3} />
+            <div key={r.title} className="card-3d-hover rounded-xl border border-border bg-background p-7">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
+                <r.icon className="h-6 w-6" strokeWidth={1.4} />
+              </span>
               <h3 className="mt-5 text-xl text-primary-deep">{r.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
             </div>
@@ -154,7 +243,7 @@ export function SpecialMoments() {
       <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {MOMENTS.map((m) => (
           <Link key={m.title} to={m.to} className="group block">
-            <div className="aspect-[3/4] overflow-hidden rounded-lg bg-secondary">
+            <div className="aspect-[3/4] overflow-hidden rounded-xl bg-secondary shadow-soft">
               <img
                 src={m.img}
                 alt={`${m.title} flowers and cake by Petalegant`}
@@ -164,8 +253,8 @@ export function SpecialMoments() {
                 className="img-zoom h-full w-full object-cover group-hover:scale-105"
               />
             </div>
-            <h3 className="mt-5 text-2xl text-primary-deep group-hover:text-primary">{m.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{m.text}</p>
+            <h3 className="mt-5 text-2xl text-primary-deep transition-colors group-hover:text-primary">{m.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
           </Link>
         ))}
       </div>
@@ -234,7 +323,7 @@ export function InstagramSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View on Instagram"
-            className={`group relative overflow-hidden rounded-lg bg-secondary ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
+            className={`group relative overflow-hidden rounded-xl bg-secondary ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
           >
             <img
               src={g.url}
@@ -253,7 +342,7 @@ export function InstagramSection() {
           href={SITE.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="col-span-2 flex aspect-[2/1] flex-col items-center justify-center gap-3 rounded-lg bg-primary md:col-span-1 md:aspect-square text-center text-primary-foreground transition-colors hover:bg-primary-deep"
+          className="col-span-2 flex aspect-[2/1] flex-col items-center justify-center gap-3 rounded-xl bg-primary text-center text-primary-foreground transition-colors hover:bg-primary-deep md:col-span-1 md:aspect-square"
         >
           <InstagramIcon className="h-8 w-8" />
           <span className="font-display text-2xl">Follow us</span>
@@ -266,18 +355,41 @@ export function InstagramSection() {
 
 export function CustomOrderBanner() {
   return (
-    <section className="bg-secondary">
-      <div className="container-page grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
-        <div className="grid grid-cols-2 gap-3">
-          <img src={g5.url} alt="Custom bride to be cake by Petalegant" loading="lazy" width={900} height={900} className="aspect-[4/5] w-full rounded-lg object-cover" />
-          <img src={g3.url} alt="Custom pink rose bouquet by Petalegant" loading="lazy" width={900} height={900} className="mt-10 aspect-[4/5] w-full rounded-lg object-cover" />
-        </div>
+    <section className="overflow-hidden bg-secondary">
+      <div className="container-page grid items-center gap-12 py-20 md:grid-cols-2 md:py-24">
+        <TiltCard className="mx-auto w-full max-w-lg px-3 py-4" intensity={5}>
+          <div className="relative aspect-square [transform-style:preserve-3d]">
+            <div className="absolute top-0 left-0 w-[72%] overflow-hidden rounded-xl border border-background/70 shadow-elegant [transform:translateZ(35px)]">
+              <img
+                src={g5.url}
+                alt="Custom bride to be cake by Petalegant"
+                loading="lazy"
+                width={900}
+                height={900}
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <div className="absolute right-0 bottom-0 w-[56%] overflow-hidden rounded-xl border-4 border-background shadow-elegant [transform:translateZ(80px)]">
+              <img
+                src={g3.url}
+                alt="Custom pink rose bouquet by Petalegant"
+                loading="lazy"
+                width={900}
+                height={900}
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <p className="absolute bottom-[7%] left-[2%] rounded-full border border-primary/15 bg-background px-4 py-2 text-xs font-medium tracking-[0.12em] text-primary uppercase shadow-soft [transform:translateZ(100px)]">
+              Made to order
+            </p>
+          </div>
+        </TiltCard>
         <div>
           <p className="eyebrow">Made just for you</p>
           <h2 className="mt-3 text-4xl text-primary-deep md:text-5xl">Customised cakes & bouquets</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
             Have a theme, colour, message or design in mind? Share your idea and we'll create a cake or
-            bouquet that's entirely yours  for birthdays, bridal showers, nikkah, anniversaries and more.
+            bouquet that's entirely yours  for birthdays, bridal showers, nikkah, anniversaries and more.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button variant="whatsapp" size="xl" asChild>

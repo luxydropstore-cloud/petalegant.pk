@@ -91,6 +91,15 @@
   }
 }
 
+@keyframes hero-scene {
+  from {
+    transform: scale(1.035) rotateX(-0.6deg) rotateY(0.8deg);
+  }
+  to {
+    transform: scale(1.035) rotateX(0.6deg) rotateY(-0.8deg);
+  }
+}
+
 :root {
   --radius: 0.5rem;
   --background: oklch(1 0 0);
@@ -194,6 +203,40 @@
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@utility tilt-scene {
+  perspective: 1200px;
+}
+
+@utility tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@utility card-3d-hover {
+  transform: perspective(1000px) translateY(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(1deg);
+    box-shadow: var(--shadow-elegant-value);
+  }
+}
+
+.tilt-scene:hover .tilt-card {
+  transition-duration: 140ms;
+}
+
+.hero-scene {
+  transform-style: preserve-3d;
+  animation: hero-scene 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -204,7 +247,19 @@
     animation: none;
   }
 
-  .img-zoom {
+  .img-zoom,
+  .tilt-card,
+  .card-3d-hover {
     transition: none;
+  }
+
+  .hero-scene {
+    animation: none;
+  }
+
+  .tilt-card,
+  .card-3d-hover,
+  .card-3d-hover:hover {
+    transform: none;
   }
 }

@@ -7,6 +7,9 @@
 - [x] Use the owner's transparent logo everywhere the logo appears (header, footer, page previews).
 - [x] Replace the 7 bouquet/cake product photos with the owner's logo-free versions.
 - [x] Add the 50% advance payment booking note to the footer.
+- [x] Rebuild the homepage with a more premium editorial layout and suitable 3D effects.
+- [x] Use the owner's uploaded background image with professional desktop and mobile treatment, integrated behind the hero content rather than as a separate strip.
+- [x] Add the full-payment rule for orders above PKR 6,000 to the footer booking note and test the threshold.
 
 - [x] Design system (red/white, serif + sans, minimal green)
 - [x] Storefront: product cards, cart drawer, WhatsApp ordering
