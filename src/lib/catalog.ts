@@ -11,6 +11,9 @@ import g9 from "@/assets/gallery/petalegant-9.png.asset.json";
 import comboRedRoses from "@/assets/combos/combo-red-roses-chocolate.webp.asset.json";
 import comboSingleRose from "@/assets/combos/combo-single-rose-chocolate.webp.asset.json";
 import comboSunflower from "@/assets/combos/combo-sunflower-floral-cake.webp.asset.json";
+import customChocolate from "@/assets/snack-bouquets/custom-chocolate.png.asset.json";
+import customSnacks from "@/assets/snack-bouquets/custom-snacks.png.asset.json";
+import customTreats from "@/assets/snack-bouquets/custom-treats.png.asset.json";
 
 /**
  * The owner's own designs, shown whenever the Shopify store has no products.
@@ -27,6 +30,36 @@ interface CatalogItem {
 }
 
 const ITEMS: CatalogItem[] = [
+  {
+    handle: "customised-chocolate-bouquet",
+    title: "Customised Chocolate Bouquet",
+    type: "Bouquet",
+    tags: ["bouquet", "snacks", "customised", "birthday", "anniversary"],
+    image: customChocolate.url,
+    alt: "Chocolate bouquet inspiration in black wrap with a red ribbon",
+    description:
+      "A customised bouquet filled with your favourite chocolates, with wrapping and ribbon chosen for your occasion. The photo is for inspiration only; chocolate brands, quantities and the final design may differ. Message us to personalise your bouquet.",
+  },
+  {
+    handle: "customised-snack-bouquet",
+    title: "Customised Snack Bouquet",
+    type: "Bouquet",
+    tags: ["bouquet", "snacks", "customised", "birthday"],
+    image: customSnacks.url,
+    alt: "Mixed crisps and chocolates bouquet inspiration with black wrap and a red ribbon",
+    description:
+      "A customised bouquet of sweet and savoury favourites, arranged with your choice of snacks, chocolates and wrapping. The photo is for inspiration only; brands, quantities and the final design may differ. Message us to create a mix they will love.",
+  },
+  {
+    handle: "customised-snack-drink-bouquet",
+    title: "Customised Snack & Drink Bouquet",
+    type: "Bouquet",
+    tags: ["bouquet", "snacks", "customised", "birthday"],
+    image: customTreats.url,
+    alt: "Snack, chocolate and soft drink bouquet inspiration in black-and-gold wrapping",
+    description:
+      "A customised treat bouquet combining snacks, chocolates and a soft drink, finished with wrapping to suit your occasion. The photo is for inspiration only; contents, brands, quantities and the final design may differ. Share your favourites with us on WhatsApp.",
+  },
   {
     handle: "red-roses-chocolate-cake-combo",
     title: "Red Roses & Chocolate Cake Combo",

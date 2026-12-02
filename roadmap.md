@@ -1,5 +1,6 @@
 # Petalegant roadmap
 
+- [x] Add the three customised snack bouquets with inspiration-only photo wording and verify mobile and desktop.
 - [x] Add and verify subtle site-wide scroll animations without changing the design or content.
 - [x] Refine scroll animations to remove abrupt fades and delayed movement.
 - [x] Add the owner's Facebook and TikTok links alongside existing social links.
