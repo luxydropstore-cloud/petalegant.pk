@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { productsQueryOptions } from "@/lib/shopify";
-import { SITE } from "@/config/site";
 import { ProductGrid } from "./ProductGrid";
 import { SectionHeading } from "./SectionHeading";
 import { CustomOrderBanner } from "./HomeSections";
@@ -37,7 +36,7 @@ export function CollectionPage({
         <div className="container-page py-14 md:py-20">
           <SectionHeading as="h1" eyebrow={eyebrow} title={title} intro={intro} />
           <p className="mt-4 text-center text-sm tracking-wide text-primary">
-            Starting from {SITE.startingPrice} · DM for price
+            DM for price
           </p>
         </div>
       </section>

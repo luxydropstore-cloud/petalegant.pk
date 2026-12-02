@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: "Petalegant | Flower Bouquets, Cakes & Combos Delivered in Karachi",
       description:
-        "Order elegant flower bouquets, celebration cakes and flower + cake combos in Karachi. Starting from PKR 2,500. Customised cakes & bouquets available — order on WhatsApp.",
+        "Order elegant flower bouquets, celebration cakes and flower + cake combos in Karachi. Customised cakes & bouquets available — order on WhatsApp.",
       path: "/",
       image: heroImage.url,
       jsonLd: [businessJsonLd, websiteJsonLd],
@@ -42,7 +42,7 @@ function BestsellingCombos() {
           align="left"
           eyebrow="Bestselling combos"
           title="Flowers & cake, perfectly paired"
-          intro="Our most-loved combos  a bouquet and a cake in one thoughtful gift. Starting from PKR 2,500."
+          intro="Our most-loved combos a bouquet and a cake in one thoughtful gift."
         />
         <Button variant="heroOutline" size="lg" asChild>
           <Link to="/combos">

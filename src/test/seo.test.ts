@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { absoluteUrl, businessJsonLd, pageHead, SITE_URL } from "@/lib/seo";
-import { SITE } from "@/config/site";
+import { NAV_LINKS, SITE } from "@/config/site";
 
 describe("SEO head", () => {
+  it("has no starting-price setting or business price range", () => {
+    expect(SITE).not.toHaveProperty("startingPrice");
+    expect(businessJsonLd).not.toHaveProperty("priceRange");
+  });
+  it("keeps only the requested main pages in order", () => {
+    expect(NAV_LINKS.map((link) => link.to)).toEqual([
+      "/", "/flower-bouquets", "/cakes", "/customised-bouquets", "/combos", "/contact",
+    ]);
+  });
   it("uses the owner's Facebook profile in site links and business information", () => {
     expect(SITE.facebookUrl).toBe("https://www.facebook.com/petalegant.pk/");
     expect(businessJsonLd['sameAs']).toContain("https://www.facebook.com/petalegant.pk/");

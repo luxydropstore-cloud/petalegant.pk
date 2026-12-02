@@ -11,7 +11,7 @@ export const Route = createFileRoute("/flower-bouquets")({
     pageHead({
       title: "Flower Bouquets Delivery in Karachi | Roses & More | Petalegant",
       description:
-        "Elegant hand-wrapped flower bouquets in Karachi — red roses, pink roses, sunflowers and more. Starting from PKR 2,500. Custom bouquets available.",
+        "Elegant hand-wrapped flower bouquets in Karachi — red roses, pink roses, sunflowers and more. Custom bouquets available. DM for price.",
       path: "/flower-bouquets",
       jsonLd: [
         breadcrumbJsonLd([

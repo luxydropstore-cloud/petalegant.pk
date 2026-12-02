@@ -107,7 +107,7 @@ export function Hero() {
               </Button>
             </div>
             <p className="animate-fade-up mt-6 text-sm text-foreground/70 [animation-delay:480ms]">
-              Starting from <span className="font-medium text-primary">{SITE.startingPrice}</span> · Customised cakes & bouquets available
+              Customised cakes & bouquets available
             </p>
           </div>
         </div>
@@ -199,7 +199,7 @@ export function ShopByCategory() {
 const REASONS = [
   { icon: Flower2, title: "Beautifully arranged bouquets", text: "Fresh blooms hand-wrapped with care and an eye for detail." },
   { icon: CakeSlice, title: "Delicious cakes for special moments", text: "Celebration cakes designed to look as good as they taste." },
-  { icon: Gift, title: "Affordable combo deals", text: `Flowers and cake together, starting from ${SITE.startingPrice}.` },
+  { icon: Gift, title: "Affordable combo deals", text: "Flowers and cake together in one thoughtful gift." },
   { icon: MessageCircle, title: "Convenient ordering", text: "Choose your favourite and order in minutes on WhatsApp." },
   { icon: Truck, title: `${SITE.city}-only delivery`, text: `We focus on ${SITE.city} so every order arrives fresh.` },
 ] as const;

@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Palette, MessageSquareHeart, CalendarHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
-import { SITE } from "@/config/site";
 import { customOrderMessage, whatsappUrl } from "@/lib/whatsapp";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
@@ -41,7 +40,7 @@ function CustomOrdersPage() {
               title="Customised cakes & bouquets"
               intro="Share your idea and we'll design a cake or bouquet that's entirely yours, delivered anywhere in Karachi."
             />
-            <p className="mt-4 text-sm text-primary">Starting from {SITE.startingPrice} · DM for price</p>
+            <p className="mt-4 text-sm text-primary">DM for price</p>
             <Button variant="whatsapp" size="xl" className="mt-8" asChild>
               <a href={whatsappUrl(customOrderMessage)} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="h-5 w-5" /> Start a custom order

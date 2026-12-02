@@ -11,7 +11,7 @@ export const Route = createFileRoute("/combos")({
     pageHead({
       title: "Flower & Cake Combo Deals in Karachi | Petalegant",
       description:
-        "Affordable flower + cake combos in Karachi — a fresh bouquet paired with a delicious cake. Starting from PKR 2,500. Order on WhatsApp.",
+        "Affordable flower + cake combos in Karachi — a fresh bouquet paired with a delicious cake. Order on WhatsApp. DM for price.",
       path: "/combos",
       jsonLd: [
         breadcrumbJsonLd([

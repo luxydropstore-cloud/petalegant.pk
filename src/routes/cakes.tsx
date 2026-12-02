@@ -11,7 +11,7 @@ export const Route = createFileRoute("/cakes")({
     pageHead({
       title: "Custom Cakes in Karachi | Birthday & Celebration Cakes | Petalegant",
       description:
-        "Beautiful birthday, bridal and celebration cakes in Karachi. Personalised designs and messages available. Starting from PKR 2,500 — DM for price.",
+        "Beautiful birthday, bridal and celebration cakes in Karachi. Personalised designs and messages available. DM for price.",
       path: "/cakes",
       jsonLd: [
         breadcrumbJsonLd([

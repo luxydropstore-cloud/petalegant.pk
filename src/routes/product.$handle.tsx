@@ -231,7 +231,7 @@ function ProductPage() {
             </li>
           </ul>
           <p className="mt-6 text-xs text-muted-foreground">
-            Prices start from {SITE.startingPrice}. Message us on WhatsApp for the exact price of this design.
+            Message us on WhatsApp for the exact price of this design.
           </p>
         </div>
       </div>

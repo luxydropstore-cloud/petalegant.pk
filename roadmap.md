@@ -1,5 +1,6 @@
 # Petalegant roadmap
 
+- [x] Remove starting-price amounts everywhere and simplify the main menu, keeping occasion links within collections; verify mobile and desktop.
 - [x] Show page links at the top on mobile and desktop; separate customised snack bouquets from flower bouquets and verify navigation.
 - [x] Add the three customised snack bouquets with inspiration-only photo wording and verify mobile and desktop.
 - [x] Add and verify subtle site-wide scroll animations without changing the design or content.
@@ -19,7 +20,7 @@
 - [x] Pages: home, shop, category pages, product detail, custom orders, contact
 - [x] SEO: per-page meta, structured data, sitemap, robots
 - [x] Uploaded Petalegant logo in header, footer, favicon
-- [x] Hide prices on products; show "Starting from PKR 2,500" + "DM for price"
+- [x] Hide prices on products; use "DM for price" without starting-price amounts
 - [x] Highlight customised cakes & bouquets
 - [x] WhatsApp +92 349 8731734 and Instagram @petalegant.pk
 - [x] Google Search Console: site verified, added, sitemap submitted

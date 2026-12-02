@@ -136,7 +136,7 @@ export function CartDrawer() {
               </div>
               <div className="flex-shrink-0 space-y-3 border-t bg-background pt-4">
                 <p className="text-sm text-muted-foreground">
-                  Starting from {SITE.startingPrice}. Message us for the exact price and {SITE.city} delivery.
+                  Message us for the exact price and {SITE.city} delivery.
                 </p>
                 <Button variant="whatsapp" size="xl" className="w-full" onClick={handleWhatsApp}>
                   <WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp

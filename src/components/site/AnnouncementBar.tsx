@@ -4,7 +4,6 @@ import { Leaf } from "./Leaf";
 export function AnnouncementBar() {
   const messages = [
     `Delivery available across ${SITE.city}`,
-    `Starting from ${SITE.startingPrice}`,
     "Special deals on flower + cake combos",
     "Customised cakes & bouquets available",
   ];
@@ -12,7 +11,7 @@ export function AnnouncementBar() {
     <div className="bg-primary-deep text-primary-foreground">
       <div className="container-page flex h-9 items-center justify-center gap-6 overflow-hidden text-[0.72rem] tracking-[0.18em] uppercase">
         <p className="truncate whitespace-nowrap xl:hidden">
-          {SITE.city} delivery · From {SITE.startingPrice}
+          Delivery available across {SITE.city}
         </p>
         <ul className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {messages.map((m, i) => (

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/anniversary-specials")({
     pageHead({
       title: "Anniversary Flowers & Cakes in Karachi | Red Roses | Petalegant",
       description:
-        "Romantic anniversary bouquets, red roses and anniversary cakes delivered in Karachi. Starting from PKR 2,500. Customised designs available.",
+        "Romantic anniversary bouquets, red roses and anniversary cakes delivered in Karachi. Customised designs available. DM for price.",
       path: "/anniversary-specials",
       jsonLd: [
         breadcrumbJsonLd([

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/shop")({
     pageHead({
       title: "Shop Flowers, Cakes & Combos in Karachi | Petalegant",
       description:
-        "Browse Petalegant's full collection of flower bouquets, celebration cakes and flower + cake combos. Delivery across Karachi, starting from PKR 2,500.",
+        "Browse Petalegant's full collection of flower bouquets, celebration cakes and flower + cake combos. Delivery across Karachi. DM for price.",
       path: "/shop",
       jsonLd: [
         breadcrumbJsonLd([

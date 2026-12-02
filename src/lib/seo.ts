@@ -109,7 +109,6 @@ export const businessJsonLd: JsonLd = {
   description:
     "Elegant flower bouquets, celebration cakes and flower + cake combos with delivery across Karachi. Customised cakes and bouquets available.",
   telephone: `+${SITE.whatsappNumber}`,
-  priceRange: "PKR 2,500+",
   areaServed: { "@type": "City", name: "Karachi" },
   address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
   sameAs: [SITE.instagramUrl, SITE.facebookUrl, SITE.tiktokUrl, SITE.linkedinUrl],

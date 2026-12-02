@@ -11,7 +11,7 @@ export const Route = createFileRoute("/birthday-specials")({
     pageHead({
       title: "Birthday Flowers & Cakes Delivery in Karachi | Petalegant",
       description:
-        "Send birthday flowers, birthday cakes and flower + cake combos in Karachi. Personalised messages available. Starting from PKR 2,500.",
+        "Send birthday flowers, birthday cakes and flower + cake combos in Karachi. Personalised messages available. DM for price.",
       path: "/birthday-specials",
       jsonLd: [
         breadcrumbJsonLd([

@@ -3,7 +3,6 @@ export const SITE = {
   name: "Petalegant",
   tagline: "Cakes & Bouquets",
   city: "Karachi",
-  startingPrice: "PKR 2,500",
   whatsappNumber: "923498731734", // digits only, international format
   whatsappDisplay: "+92 349 8731734",
   instagramHandle: "petalegant.pk",
@@ -15,13 +14,9 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
-  { to: "/shop", label: "Shop All" },
   { to: "/flower-bouquets", label: "Flower Bouquets" },
-  { to: "/customised-bouquets", label: "Customised Bouquets" },
   { to: "/cakes", label: "Cakes" },
+  { to: "/customised-bouquets", label: "Customised Snack Bouquets" },
   { to: "/combos", label: "Combos" },
-  { to: "/birthday-specials", label: "Birthday" },
-  { to: "/anniversary-specials", label: "Anniversary" },
-  { to: "/custom-orders", label: "Custom Orders" },
   { to: "/contact", label: "Contact" },
 ] as const;
