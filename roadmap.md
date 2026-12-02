@@ -1,5 +1,6 @@
 # Petalegant roadmap
 
+- [x] Show page links at the top on mobile and desktop; separate customised snack bouquets from flower bouquets and verify navigation.
 - [x] Add the three customised snack bouquets with inspiration-only photo wording and verify mobile and desktop.
 - [x] Add and verify subtle site-wide scroll animations without changing the design or content.
 - [x] Refine scroll animations to remove abrupt fades and delayed movement.

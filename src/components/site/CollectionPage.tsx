@@ -11,6 +11,7 @@ export const COLLECTION_FILTERS = [
   { to: "/shop", label: "All" },
   { to: "/combos", label: "Combos" },
   { to: "/flower-bouquets", label: "Bouquets" },
+  { to: "/customised-bouquets", label: "Customised Bouquets" },
   { to: "/cakes", label: "Cakes" },
   { to: "/birthday-specials", label: "Birthday" },
   { to: "/anniversary-specials", label: "Anniversary" },

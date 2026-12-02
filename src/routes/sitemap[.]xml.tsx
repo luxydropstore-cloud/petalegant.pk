@@ -7,6 +7,7 @@ const STATIC_PATHS = [
   "/shop",
   "/combos",
   "/flower-bouquets",
+  "/customised-bouquets",
   "/cakes",
   "/birthday-specials",
   "/anniversary-specials",

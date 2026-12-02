@@ -28,7 +28,7 @@ export function Header() {
       <AnnouncementBar />
       <div className="border-b border-border/70 bg-background/92 backdrop-blur-md">
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 md:h-20">
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <button
@@ -57,13 +57,6 @@ export function Header() {
                       {l.label}
                     </Link>
                   ))}
-                  <Link
-                    to="/custom-orders"
-                    onClick={() => setOpen(false)}
-                    className="py-4 font-display text-2xl text-primary"
-                  >
-                    Custom Orders
-                  </Link>
                 </nav>
                 <a
                   href={whatsappUrl(generalMessage)}
@@ -81,20 +74,6 @@ export function Header() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="relative text-[0.82rem] tracking-[0.14em] text-foreground/80 uppercase transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-primary hover:after:w-full"
-                activeProps={{ className: "text-primary after:w-full" }}
-                activeOptions={{ exact: l.to === "/" }}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-
           <div className="flex items-center gap-1">
             <a
               href={whatsappUrl(generalMessage)}
@@ -108,6 +87,21 @@ export function Header() {
             <CartDrawer />
           </div>
         </div>
+        <nav aria-label="Main" className="border-t border-border/60">
+          <div className="container-page flex flex-wrap justify-center gap-x-5 gap-y-1 py-2 md:gap-x-6">
+            {NAV_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="whitespace-nowrap py-1.5 text-xs text-foreground/80 transition-colors hover:text-primary md:text-sm"
+                activeProps={{ className: "text-primary underline underline-offset-4" }}
+                activeOptions={{ exact: l.to === "/" }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
       </div>
     </header>
   );

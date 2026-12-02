@@ -22,7 +22,7 @@ import customTreats from "@/assets/snack-bouquets/custom-treats.png.asset.json";
 interface CatalogItem {
   handle: string;
   title: string;
-  type: "Combo" | "Bouquet" | "Cake";
+  type: "Combo" | "Bouquet" | "Customised Bouquet" | "Cake";
   tags: string[];
   image: string;
   alt: string;
@@ -33,7 +33,7 @@ const ITEMS: CatalogItem[] = [
   {
     handle: "customised-chocolate-bouquet",
     title: "Customised Chocolate Bouquet",
-    type: "Bouquet",
+    type: "Customised Bouquet",
     tags: ["bouquet", "snacks", "customised", "birthday", "anniversary"],
     image: customChocolate.url,
     alt: "Chocolate bouquet inspiration in black wrap with a red ribbon",
@@ -43,7 +43,7 @@ const ITEMS: CatalogItem[] = [
   {
     handle: "customised-snack-bouquet",
     title: "Customised Snack Bouquet",
-    type: "Bouquet",
+    type: "Customised Bouquet",
     tags: ["bouquet", "snacks", "customised", "birthday"],
     image: customSnacks.url,
     alt: "Mixed crisps and chocolates bouquet inspiration with black wrap and a red ribbon",
@@ -53,7 +53,7 @@ const ITEMS: CatalogItem[] = [
   {
     handle: "customised-snack-drink-bouquet",
     title: "Customised Snack & Drink Bouquet",
-    type: "Bouquet",
+    type: "Customised Bouquet",
     tags: ["bouquet", "snacks", "customised", "birthday"],
     image: customTreats.url,
     alt: "Snack, chocolate and soft drink bouquet inspiration in black-and-gold wrapping",

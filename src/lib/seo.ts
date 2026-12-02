@@ -91,9 +91,10 @@ export function collectionJsonLd(name: string, path: string, products: ShopifyPr
 }
 
 /** Category page each product type belongs to (for breadcrumbs and internal links). */
-export const PRODUCT_TYPE_CATEGORY: Record<string, { name: string; path: "/combos" | "/flower-bouquets" | "/cakes" }> = {
+export const PRODUCT_TYPE_CATEGORY: Record<string, { name: string; path: "/combos" | "/flower-bouquets" | "/customised-bouquets" | "/cakes" }> = {
   Combo: { name: "Combos", path: "/combos" },
   Bouquet: { name: "Flower Bouquets", path: "/flower-bouquets" },
+  "Customised Bouquet": { name: "Customised Bouquets", path: "/customised-bouquets" },
   Cake: { name: "Cakes", path: "/cakes" },
 };
 

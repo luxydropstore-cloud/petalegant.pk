@@ -17,7 +17,11 @@ export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop All" },
   { to: "/flower-bouquets", label: "Flower Bouquets" },
+  { to: "/customised-bouquets", label: "Customised Bouquets" },
   { to: "/cakes", label: "Cakes" },
   { to: "/combos", label: "Combos" },
+  { to: "/birthday-specials", label: "Birthday" },
+  { to: "/anniversary-specials", label: "Anniversary" },
+  { to: "/custom-orders", label: "Custom Orders" },
   { to: "/contact", label: "Contact" },
 ] as const;

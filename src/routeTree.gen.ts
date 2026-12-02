@@ -16,6 +16,7 @@ import { Route as CakesRouteImport } from './routes/cakes'
 import { Route as CombosRouteImport } from './routes/combos'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomOrdersRouteImport } from './routes/custom-orders'
+import { Route as CustomisedBouquetsRouteImport } from './routes/customised-bouquets'
 import { Route as FlowerBouquetsRouteImport } from './routes/flower-bouquets'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -56,6 +57,11 @@ const CustomOrdersRoute = CustomOrdersRouteImport.update({
   path: '/custom-orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomisedBouquetsRoute = CustomisedBouquetsRouteImport.update({
+  id: '/customised-bouquets',
+  path: '/customised-bouquets',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlowerBouquetsRoute = FlowerBouquetsRouteImport.update({
   id: '/flower-bouquets',
   path: '/flower-bouquets',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/combos': typeof CombosRoute
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
+  '/customised-bouquets': typeof CustomisedBouquetsRoute
   '/flower-bouquets': typeof FlowerBouquetsRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/combos': typeof CombosRoute
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
+  '/customised-bouquets': typeof CustomisedBouquetsRoute
   '/flower-bouquets': typeof FlowerBouquetsRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/combos': typeof CombosRoute
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
+  '/customised-bouquets': typeof CustomisedBouquetsRoute
   '/flower-bouquets': typeof FlowerBouquetsRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/combos'
     | '/contact'
     | '/custom-orders'
+    | '/customised-bouquets'
     | '/flower-bouquets'
     | '/shop'
     | '/sitemap.xml'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/combos'
     | '/contact'
     | '/custom-orders'
+    | '/customised-bouquets'
     | '/flower-bouquets'
     | '/shop'
     | '/sitemap.xml'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/combos'
     | '/contact'
     | '/custom-orders'
+    | '/customised-bouquets'
     | '/flower-bouquets'
     | '/shop'
     | '/sitemap.xml'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   CombosRoute: typeof CombosRoute
   ContactRoute: typeof ContactRoute
   CustomOrdersRoute: typeof CustomOrdersRoute
+  CustomisedBouquetsRoute: typeof CustomisedBouquetsRoute
   FlowerBouquetsRoute: typeof FlowerBouquetsRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/customised-bouquets': {
+      id: '/customised-bouquets'
+      path: '/customised-bouquets'
+      fullPath: '/customised-bouquets'
+      preLoaderRoute: typeof CustomisedBouquetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flower-bouquets': {
       id: '/flower-bouquets'
       path: '/flower-bouquets'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   CombosRoute: CombosRoute,
   ContactRoute: ContactRoute,
   CustomOrdersRoute: CustomOrdersRoute,
+  CustomisedBouquetsRoute: CustomisedBouquetsRoute,
   FlowerBouquetsRoute: FlowerBouquetsRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
