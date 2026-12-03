@@ -15,6 +15,7 @@ const SHOP_LINKS = [
   { to: "/birthday-specials", label: "Birthday Specials" },
   { to: "/anniversary-specials", label: "Anniversary Specials" },
   { to: "/custom-orders", label: "Custom Orders" },
+  { to: "/gift-finder", label: "Gift Finder" },
 ] as const;
 
 export function Footer() {

@@ -106,6 +106,12 @@ export function Hero() {
                 <Link to="/flower-bouquets">Explore Bouquets</Link>
               </Button>
             </div>
+            <Link
+              to="/gift-finder"
+              className="animate-fade-up mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 [animation-delay:420ms] hover:underline"
+            >
+              <Sparkles className="h-4 w-4" strokeWidth={1.6} /> Not sure what to choose? Try our gift finder
+            </Link>
             <p className="animate-fade-up mt-6 text-sm text-foreground/70 [animation-delay:480ms]">
               Customised cakes & bouquets available
             </p>

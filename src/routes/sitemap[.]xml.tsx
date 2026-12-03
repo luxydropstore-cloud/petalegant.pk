@@ -12,6 +12,7 @@ const STATIC_PATHS = [
   "/birthday-specials",
   "/anniversary-specials",
   "/custom-orders",
+  "/gift-finder",
   "/contact",
 ];
 
