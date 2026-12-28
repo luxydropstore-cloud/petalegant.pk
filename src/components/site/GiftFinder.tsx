@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { findGifts } from "@/lib/gift-finder.functions";
+import type { GiftFinderInput } from "@/lib/gift-finder";
 import type { ShopifyProduct } from "@/lib/shopify";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { SITE } from "@/config/site";
@@ -18,7 +19,7 @@ export function GiftFinder({ products }: { products: ShopifyProduct[] }) {
   const [preferences, setPreferences] = useState("");
   const [budget, setBudget] = useState("");
   const find = useServerFn(findGifts);
-  const mutation = useMutation({ mutationFn: find });
+  const mutation = useMutation({ mutationFn: (variables: { data: GiftFinderInput }) => find(variables), retry: false });
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -32,11 +33,12 @@ export function GiftFinder({ products }: { products: ShopifyProduct[] }) {
     return product ? [{ product, reason: r.reason }] : [];
   });
 
+  const submitted = mutation.variables?.data;
   const message = [
     `Hello ${SITE.name}! I used your gift finder.`,
-    `Occasion: ${occasion}`,
-    preferences && `Preferences: ${preferences}`,
-    budget && `Budget: ${budget}`,
+    `Occasion: ${submitted?.occasion ?? occasion}`,
+    submitted?.preferences && `Preferences: ${submitted.preferences}`,
+    submitted?.budget && `Budget: ${submitted.budget}`,
     picks.length > 0 && `I liked: ${picks.map((p) => p.product.node.title).join(", ")}`,
   ]
     .filter(Boolean)
@@ -80,10 +82,13 @@ export function GiftFinder({ products }: { products: ShopifyProduct[] }) {
             className="mt-2"
           />
           <p className="mt-2 text-xs text-muted-foreground">
-            We'll match the design to your budget when you message us.
+            Exact prices and whether a design fits your budget must be confirmed on WhatsApp.
           </p>
         </div>
         <div className="md:col-span-2">
+          <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+            AI uses these details to suggest gifts. Please don't include private information. Suggestions are not price or availability guarantees.
+          </p>
           <Button type="submit" variant="hero" size="xl" disabled={mutation.isPending}>
             {mutation.isPending ? (
               <>
@@ -98,6 +103,8 @@ export function GiftFinder({ products }: { products: ShopifyProduct[] }) {
         </div>
       </form>
 
+      {mutation.isPending && <p role="status" className="mt-6 text-center text-sm text-muted-foreground">Matching your preferences to our collection. This may take a moment.</p>}
+
       {mutation.isError && (
         <p role="alert" className="mt-6 text-center text-sm text-destructive">
           Something went wrong. Please try again.
@@ -108,14 +115,23 @@ export function GiftFinder({ products }: { products: ShopifyProduct[] }) {
           {result.error}
         </p>
       )}
+      {(mutation.isError || result?.error) && (
+        <div className="mt-6 text-center">
+          <Button variant="whatsapp" asChild>
+            <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon /> Ask us on WhatsApp
+            </a>
+          </Button>
+        </div>
+      )}
 
-      {result && !result.error && (
+      {result && !result.error && !mutation.isPending && (
         <section aria-label="Gift suggestions" className="mt-12">
           {result.summary && <p className="mx-auto max-w-2xl text-center text-muted-foreground">{result.summary}</p>}
           {picks.length === 0 ? (
             <p className="mt-6 text-center text-sm">No close match found. Message us and we'll create one for you.</p>
           ) : (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {picks.map(({ product, reason }) => (
                 <div key={product.node.handle}>
                   <ProductCard product={product} />

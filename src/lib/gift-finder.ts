@@ -7,6 +7,26 @@ export const giftFinderInput = z.object({
 });
 export type GiftFinderInput = z.infer<typeof giftFinderInput>;
 
+export const giftFinderOutput = z.object({
+  summary: z.string().max(1200),
+  recommendations: z.array(z.object({
+    handle: z.string().max(200),
+    reason: z.string().max(500),
+  })).max(10),
+});
+
+export function cosineSimilarity(a: number[], b: number[]): number {
+  if (a.length !== b.length || !a.length) return 0;
+  let dot = 0, normA = 0, normB = 0;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i] ?? 0, y = b[i] ?? 0;
+    dot += x * y;
+    normA += x * x;
+    normB += y * y;
+  }
+  return normA && normB ? dot / Math.sqrt(normA * normB) : 0;
+}
+
 export interface GiftRecommendation {
   handle: string;
   reason: string;

@@ -1,6 +1,6 @@
 # Petalegant roadmap
 
-- [ ] Add an AI gift finder that recommends collection products from occasion, preferences and budget; verify it end to end.
+- [x] Add an AI gift finder that recommends collection products from occasion, preferences and budget; verify it end to end.
 
 - [x] Remove starting-price amounts everywhere and simplify the main menu, keeping occasion links within collections; verify mobile and desktop.
 - [x] Show page links at the top on mobile and desktop; separate customised snack bouquets from flower bouquets and verify navigation.

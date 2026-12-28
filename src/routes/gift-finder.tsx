@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { productsQueryOptions } from "@/lib/shopify";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { GiftFinder } from "@/components/site/GiftFinder";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/gift-finder")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQueryOptions()),
@@ -21,6 +22,16 @@ export const Route = createFileRoute("/gift-finder")({
       ],
     }),
   component: GiftFinderPage,
+  notFoundComponent: () => <p className="container-page py-16">Gift finder unavailable. <Link to="/">Back to home</Link></p>,
+  errorComponent: ({ reset }) => {
+    const router = useRouter();
+    return (
+      <div className="container-page py-16 text-center">
+        <h1 className="text-3xl text-primary-deep">Gift finder couldn't load</h1>
+        <Button className="mt-6" onClick={async () => { await router.invalidate(); reset(); }}>Try again</Button>
+      </div>
+    );
+  },
 });
 
 function GiftFinderPage() {
