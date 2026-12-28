@@ -38,7 +38,10 @@ function CombosPage() {
           hand-wrapped bouquet with a celebration cake — perfect for birthdays, anniversaries and
           surprise deliveries.
         </p>
-        <p>Want a different cake flavour or flower colour? Message us and we'll customise your combo.</p>
+        <p>
+          Have a budget in mind? We can create a customised combo around it. Share your preferred flowers or
+          snacks, cake and occasion with us on WhatsApp.
+        </p>
       </SeoCopy>
     </CollectionPage>
   );
