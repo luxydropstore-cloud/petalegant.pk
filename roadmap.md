@@ -14,7 +14,7 @@
 - [x] Add the 50% advance payment booking note to the footer.
 - [x] Rebuild the homepage with a more premium editorial layout and suitable 3D effects.
 - [x] Use the owner's uploaded background image with professional desktop and mobile treatment, integrated behind the hero content rather than as a separate strip.
-- [x] Add the full-payment rule for orders above PKR 6,000 to the footer booking note and test the threshold.
+- [x] Require a 50% advance for every order and test the payment rule.
 
 - [x] Design system (red/white, serif + sans, minimal green)
 - [x] Storefront: product cards, cart drawer, WhatsApp ordering
